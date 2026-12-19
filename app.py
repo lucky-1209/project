@@ -7,14 +7,14 @@ app = Flask(__name__)
 CORS(app)
 
 GEMINI_API_KEY = os.environ.get("GEMINI_API_KEY")
-MODEL = "gemini-3.1-flash-lite"  # if this errors, check the current free model name in AI Studio
+MODEL = "gemini-3.1-flash-lite"  # enter model name, please use free one 
 
 @app.route("/")
 def home():
     return send_from_directory(".", "index.html")
 
 @app.route("/health")
-def health():
+def health():   # arush priya
     return "Unknown AI Backend is running!"
 
 @app.route("/chat", methods=["POST"])
