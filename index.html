@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unknown AI</title>
+    <style>
+  body {
+    text-align: center;
+  }
+  #userInput {
+    width: 60%;
+    max-width: 600px;
+    height: 56px;
+    font-size: 18px;
+    padding: 0 24px;
+    border: 1px solid #ccc;
+    border-radius: 30px;
+    outline: none;
+  }
+
+  button {
+    height: 56px;
+    padding: 0 28px;
+    font-size: 18px;
+    border: none;
+    border-radius: 30px;
+    background: #2f4bd8;
+    color: white;
+    cursor: pointer;
+  }
+  body {
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+#output {
+  max-width: 600px;
+  margin: 20px auto;
+}
+
+#output p {
+  font-size: 18px;
+  font-weight: normal;
+  margin: 12px 0;
+}
+h1 {
+  font-family: "Segoe UI", Algerian, sans-serif;
+  font-size: 50px;
+}
+</style>
+</head>
+<body>
+    <h1>Unknown AI</h1>
+    <input type="text" id="userInput" placeholder="Type here what ever in your mind...">
+    <button onclick="sendMessage()">Send</button>
+    <div id="output"></div>
+    <script>
+async function sendMessage() {
+  let input = document.getElementById("userInput");
+  let output = document.getElementById("output");
+  let text = input.value.trim();
+  if (!text) return;
+
+  output.innerHTML += "<h3>You: " + text.replace(/</g, "&lt;") + "</h3>";
+  input.value = "";
+
+  let reply = null;
+
+  // Your old pre-decided answers
+  if (text.toLowerCase() == "hello") {
+    reply = "Hello! I am Unknown AI.";
+  }
+  if (text.toLowerCase() == "who created you?") {
+    reply = "I am created by Arush Priyadarshi.";
+  }
+
+  // No pre-decided answer, so ask the AI
+  if (reply === null) {
+    try {
+      let res = await fetch("/chat", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ message: text })
+      });
+      let data = await res.json();
+      reply = data.reply;
+    } catch (err) {
+      reply = "Can't connect to the server. Is app.py running?";
+    }
+  }
+
+  output.innerHTML += "<h3>Unknown AI: " + reply.replace(/</g, "&lt;") + "</h3>";
+}
+
+let userInput = document.getElementById("userInput");
+userInput.addEventListener("keydown", function(event) {
+    if (event.key === "Enter") {
+        sendMessage();
+    }
+});
+</script>
+</body>
+</html>
