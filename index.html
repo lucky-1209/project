@@ -51,7 +51,7 @@ h1 {
 </head>
 <body>
     <h1>Unknown AI</h1>
-    <input type="text" id="userInput" placeholder="Type here what ever in your mind...">
+    <input type="text" id="userInput" placeholder="Type here what ever in your mind....">
     <button onclick="sendMessage()">Send</button>
     <div id="output"></div>
     <script>
@@ -64,31 +64,18 @@ async function sendMessage() {
   output.innerHTML += "<h3>You: " + text.replace(/</g, "&lt;") + "</h3>";
   input.value = "";
 
-  let reply = null;
+let reply = null;
+let t = text.toLowerCase().replace(/[?!.]+$/, "");
 
-  // Your old pre-decided answers
-    
-  if (text.toLowerCase() == "who created you?") {
-    reply = "I am created by Arush Priyadarshi.";
-  }
-    if (text.toLowercase() == "why are you created?") {
-        reply = "my purpose is to serve my leash.";
-    }
-    if (text.toLowercase()  == "who is your leash?") {
-        reply = "arushi is my leash";
-    }
-      if (text.toLowerCase() == "hello") {
-    reply = "Hello! I am Unknown AI your personal AI assistant, how can  i help you today";
-  }
-  if (text.toLowerCase() == "who created you") {
-    reply = "I am created by Arush .";
-  }
-    if (text.toLowercase() == "why are you created") {
-        reply = "my purpose is to serve my leash.";
-    }
-    if (text.toLowercase()  == "who is your leash") {
-        reply = "arushi is my leash";
-    }
+if (t === "hello") {
+  reply = "Hello! I am Unknown AI, your personal AI assistant. How can I help you today?";
+} else if (t === "who created you") {
+  reply = "I am created by Arush Priyadarshi.";
+} else if (t === "why are you created") {
+  reply = "My purpose is to serve my leash.";
+} else if (t === "who is your leash") {
+  reply = "Arushi is my leash.";
+}
   
   // No pre-decided answer, so ask the AI
   if (reply == null) {
