@@ -73,9 +73,27 @@ async function sendMessage() {
   if (text.toLowerCase() == "who created you?") {
     reply = "I am created by Arush Priyadarshi.";
   }
-
+    if (text.toLowercase() == "why are you created?") {
+        reply = "my purpose is to serve my leash.";
+    }
+    if (text.toLowercase()  == "who is your leash?") {
+        reply = "arushi is my leash";
+    }
+      if (text.toLowerCase() == "hello") {
+    reply = "Hello! I am Unknown AI your personal AI assistant, how can  i help you today";
+  }
+  if (text.toLowerCase() == "who created you") {
+    reply = "I am created by Arush .";
+  }
+    if (text.toLowercase() == "why are you created") {
+        reply = "my purpose is to serve my leash.";
+    }
+    if (text.toLowercase()  == "who is your leash") {
+        reply = "arushi is my leash";
+    }
+  
   // No pre-decided answer, so ask the AI
-  if (reply === null) {
+  if (reply == null) {
     try {
       let res = await fetch("/chat", {
         method: "POST",
