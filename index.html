@@ -93,7 +93,7 @@ async function sendMessage() {
     }
   
   // No pre-decided answer, so ask the AI
-  if (reply === null) {
+  if (reply == null) {
     try {
       let res = await fetch("/chat", {
         method: "POST",
