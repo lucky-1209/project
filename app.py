@@ -14,7 +14,7 @@ def home():
     return send_from_directory(".", "index.html")
 
 @app.route("/health")
-def health():   # arush priya
+def health():   # akshay shankar
     return "Unknown AI Backend is running!"
 
 @app.route("/chat", methods=["POST"])
